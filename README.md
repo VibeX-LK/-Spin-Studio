@@ -1,3 +1,18 @@
+# VibeX Audio Studio 2.6 — Mobile touch and landscape correction
+
+Upload every file from this ZIP to the existing GitHub Pages repository, replacing the previous copies. The header now shows **2.6** on mobile; use it to check that the updated build is loaded. Save a project backup before upgrading. On iOS, open the updated public URL in Safari, then use Share → Add to Home Screen. If a previously installed shortcut retains its old name, remove only that shortcut and recreate it after backing up the project. Both manifest names and the Apple home-screen title are `VibeX Audio Studio`; the OS may truncate the displayed label, and its Add to Home Screen dialog remains editable.
+
+## Mobile controls
+- Entire left track control panel is minimized by default; tap the `›` in the ruler to expand, `‹` to minimize. Tap a numbered track button (or sliders in expanded mode) to see BPM, Mute, Solo, Volume and Pan.
+- Drag a waveform to select, its title to move, and its edge handles to trim/restore. Drag on a blank lane horizontally to navigate (seek at Fit; pan when zoomed), vertically to move between track pages. Drag the ruler to seek. Pinch with two fingers within the timeline to zoom. Page scroll and native tap zoom are suppressed in the mobile workspace; FX and dialog content can scroll when necessary.
+- At Fit (1×), the navigation slider seeks through the audio. Above 1× it pans the timeline. Mobile +/- zoom changes in 1.25× steps.
+- Landscape track height is calculated from available timeline height. Three rows appear at once when at least three tracks exist and the tested viewport has adequate space. Portrait and desktop retain 72px rows.
+- Updated service-worker cache version, versioned manifest URL, explicit iOS standalone metadata. The app's identity and project storage schema remain unchanged.
+
+## Verification
+Chromium via Playwright, touch-enabled iPhone UA emulation: 780×320: 3 tracks (31px); 844×390: 3 (54px); 1190×520: 4 (54px); 390×740: 4 (72px); 1366×768 desktop: 4 (72px). No document overflow on these viewports. Actual Chromium touch input tested selection, clip move, edge trim, pinch (1× → 1.667×, unchanged clip positions), vertical lane swipe, navigation slider at Fit, panel toggle, track controls, repeated Fit taps (viewport scale 1, no scroll) and portrait rotation. No JavaScript page errors in these tests. The test environment blocked local HTTP navigation; PWA cache activation, install name on a physical iPhone, real Safari and refresh recovery were not verified in this release. MP3 encoding not reverified. Previous editing algorithms and project data format were retained.
+
+## Earlier documentation
 # VibeX Audio Studio 2.4
 
 ## Setup
